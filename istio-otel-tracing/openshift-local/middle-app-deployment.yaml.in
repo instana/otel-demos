@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: middle-app
+  name: middle-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: middle-app
+  template:
+    metadata:
+      labels:
+        app: middle-app
+        istio-envoy-filter-required: "true"
+    spec:
+      containers:
+        - env:
+            - name: SERVER_PORT
+              value: "8080"
+            - name: target_url
+              value: http://server-app:8080/
+          image: ${REG_ADDR}/middle-app:latest
+          imagePullPolicy: Always
+          name: middle-app
+          ports:
+            - containerPort: 8080
+      restartPolicy: Always

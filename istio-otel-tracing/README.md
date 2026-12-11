@@ -14,7 +14,7 @@ Istio 1.31.1 is used here.
 
 ## Prerequisites
 
-A `docker-compose` installation running on your machine and a [minikube setup](./minikube/README.md).
+A `docker-compose` installation running on your machine and either a [minikube setup](./minikube/README.md) or an [OpenShift Local setup](./openshift-local/README.md).
 
 The `curl` command is required to download Istio.
 
@@ -44,9 +44,11 @@ A template [.env.template](.env.template) can be copied to `.env` for your conve
 
 ## Build & Launch
 
-Istio requires Kubernetes.
+Istio requires Kubernetes or OpenShift.
 
-See: [minikube/README.md](./minikube/README.md)
+See:
+- [minikube/README.md](./minikube/README.md)
+- [openshift-local/README.md](./openshift-local/README.md)
 
 -------------------------
 
@@ -60,9 +62,10 @@ This will build and launch the following components:
 - `client-app` service, a simple Spring Boot application that issues a request every second to the ...
 - `server-app` service, a simple Spring Boot application that returns `200` to any HTTP request.
 
-## Run this in minikube
+## Run this in minikube or OpenShift Local
 
-See: [minikube/README.md](./minikube/README.md)
+- Minikube: [minikube/README.md](./minikube/README.md)
+- OpenShift Local: [openshift-local/README.md](./openshift-local/README.md)
 
 ## View this in Instana
 

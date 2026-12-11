@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: client-app
+  name: client-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: client-app
+  template:
+    metadata:
+      annotations:
+        sidecar.istio.io/inject: "false"
+      labels:
+        app: client-app
+    spec:
+      containers:
+        - env:
+            - name: target_url
+              value: http://istio-ingressgateway.istio-system.svc.cluster.local/
+          image: ${REG_ADDR}/client-app:latest
+          imagePullPolicy: Always
+          name: client-app
+      restartPolicy: Always
