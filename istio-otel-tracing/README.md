@@ -10,7 +10,13 @@ for this. This is the only supported scenario for now.
 
 ## Supported Versions
 
-Istio 1.31.1 is used here.
+Istio 1.31.4 is used here. This is the Istio version shipped with
+Red Hat OpenShift Service Mesh (OSSM) 3.5.
+
+| Environment                                    | Istio version | How Istio is installed                                   |
+|------------------------------------------------|---------------|----------------------------------------------------------|
+| [OpenShift Local](./openshift-local/README.md) | 1.31.4        | OSSM 3.5 (Sail operator, `servicemeshoperator3`)         |
+| [minikube](./minikube/README.md)               | 1.31.4        | `istioctl` 1.31.4 downloaded from the upstream Istio site |
 
 ## Prerequisites
 
@@ -18,12 +24,23 @@ A `docker-compose` installation running on your machine and either a [minikube s
 
 The `curl` command is required to download Istio.
 
-Download Istio and copy the `istioctl` executable to a location accessible by PATH environment variable:
+### Minikube: `istioctl`
+
+The minikube setup installs Istio with `istioctl`. Download Istio 1.31.4 and copy
+the `istioctl` executable to a location accessible by the `PATH` environment variable:
+
+```bash
+curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.31.4 TARGET_ARCH=x86_64 sh -
+sudo cp istio-1.31.4/bin/istioctl /usr/local/bin/
+istioctl version --remote=false
 ```
-curl -L https://istio.io/downloadIstio | ISTIO_VERSION=1.31.1 TARGET_ARCH=x86_64 sh -
-sudo cp istio-1.31.1/bin/istioctl /usr/local/bin/
-istioctl --help
-```
+
+### OpenShift Local: OSSM 3.5
+
+The OpenShift Local setup does not need `istioctl`. The Istio control plane
+is installed and managed by the OSSM 3.5 operator, which is installed
+automatically by `./crc.sh --up`. See
+[openshift-local/README.md](./openshift-local/README.md) for details.
 
 ## Configure
 
@@ -65,7 +82,7 @@ This will build and launch the following components:
 ## Run this in minikube or OpenShift Local
 
 - Minikube: [minikube/README.md](./minikube/README.md)
-- OpenShift Local: [openshift-local/README.md](./openshift-local/README.md)
+- OpenShift Local (OSSM 3.5): [openshift-local/README.md](./openshift-local/README.md)
 
 ## View this in Instana
 
