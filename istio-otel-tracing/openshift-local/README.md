@@ -37,7 +37,9 @@ needed.
 4. Builds `client-app`, `middle-app`, and `server-app` directly inside
    OpenShift using binary Docker builds (`oc new-build --binary --strategy=docker`
    + `oc start-build --from-dir=...`) into the internal registry.
-5. Installs the Red Hat OpenShift Service Mesh 3 operator by creating an OLM
+5. Removes a leftover Istio installation made with `istioctl install` if
+   there is one, because it would block the operator. Then installs the Red
+   Hat OpenShift Service Mesh 3 operator by creating an OLM
    `Subscription` for `servicemeshoperator3` on the `stable` channel with
    automatic approval (`istio-subscription.yaml`) and waits until the
    operator is ready.

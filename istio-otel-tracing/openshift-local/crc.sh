@@ -358,6 +358,25 @@ create_namespace() {
   oc get project "$1" >/dev/null 2>&1 || oc new-project "$1"
 }
 
+# Remove a previous Istio installation made with 'istioctl install' (labeled
+# by istioctl with install.operator.istio.io/owning-resource). Its leftovers
+# keep running and block the OpenShift Service Mesh operator from taking over
+# resources such as the istiod ServiceAccount and the istio-cni ClusterRole.
+# The Istio CRDs are kept because the operator manages them.
+remove_istioctl_install() {
+  local label="install.operator.istio.io/owning-resource"
+  if [ -z "$(oc get deployments,daemonsets -A -l "${label}" -o name 2>/dev/null)" ]; then
+    return
+  fi
+
+  echo "Removing the previous Istio installation made with istioctl.."
+  set +e
+  oc delete deployments,daemonsets,services,serviceaccounts,configmaps,roles,rolebindings,clusterroles,clusterrolebindings,mutatingwebhookconfigurations,validatingwebhookconfigurations,horizontalpodautoscalers,poddisruptionbudgets \
+    -A -l "${label}" --ignore-not-found=true
+  oc adm policy remove-scc-from-user privileged -z istio-cni -n kube-system
+  set -e
+}
+
 # Install the latest OpenShift Service Mesh 3 operator through OLM and wait
 # until it is ready, i.e. until it provides the Istio and IstioCNI CRDs.
 install_istio_operator() {
@@ -383,6 +402,7 @@ install_istio_operator() {
 run_istio() {
   echo "Installing Istio with the OpenShift Service Mesh operator.."
   set -x
+  remove_istioctl_install
   install_istio_operator
 
   # The Istio control plane, the Istio CNI plugin, and the ingress gateway
