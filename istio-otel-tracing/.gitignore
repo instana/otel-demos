@@ -1,4 +1,8 @@
 .env
 agent/logs/*
-envoy/envoy-gateway.yaml
-server-app/envoy-server-app.yaml
+minikube/client-app-deployment.yaml
+minikube/middle-app-deployment.yaml
+minikube/server-app-deployment.yaml
+openshift-local/client-app-deployment.yaml
+openshift-local/middle-app-deployment.yaml
+openshift-local/server-app-deployment.yaml

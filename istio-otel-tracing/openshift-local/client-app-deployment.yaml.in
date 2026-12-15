@@ -19,7 +19,7 @@ spec:
       containers:
         - env:
             - name: target_url
-              value: http://istio-ingressgateway.istio-system.svc.cluster.local/
+              value: http://istio-ingressgateway.istio-ingress.svc.cluster.local/
           image: ${REG_ADDR}/client-app:latest
           imagePullPolicy: Always
           name: client-app

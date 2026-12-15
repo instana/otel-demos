@@ -1,0 +1,35 @@
+# Istio control plane managed by the OpenShift Service Mesh 3 operator.
+# The Istio version is not pinned: the operator installs the latest Istio
+# release it supports. The name "default" enables sidecar injection with the
+# istio-injection=enabled namespace label.
+apiVersion: sailoperator.io/v1
+kind: Istio
+metadata:
+  name: default
+spec:
+  namespace: istio-system
+  values:
+    global:
+      proxy:
+        componentLogLevel: "tracing:debug"
+    meshConfig:
+      accessLogFile: /dev/stdout
+      enableTracing: true
+      defaultConfig:
+        tracing: {}
+      extensionProviders:
+        - name: instana-otel
+          opentelemetry:
+            service: instana-agent.instana-agent.svc.cluster.local
+            port: 4318
+            http:
+              path: "/v1/traces"
+              timeout: 5s
+---
+# Istio CNI plugin, which avoids privileged istio-init containers in app pods.
+apiVersion: sailoperator.io/v1
+kind: IstioCNI
+metadata:
+  name: default
+spec:
+  namespace: istio-cni

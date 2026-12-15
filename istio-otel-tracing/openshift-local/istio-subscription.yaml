@@ -1,0 +1,15 @@
+# Installs the latest Red Hat OpenShift Service Mesh 3 operator (Sail
+# operator) through OLM. The stable channel always tracks the latest
+# OpenShift Service Mesh 3.x release. The operator provides the Istio and
+# IstioCNI custom resources and installs the Istio release it ships with.
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: servicemeshoperator3
+  namespace: openshift-operators
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: servicemeshoperator3
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace

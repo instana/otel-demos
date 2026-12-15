@@ -1,7 +1,8 @@
 ## Run Istio Gateway OTel tracing demo in OpenShift Local
 
 This demo part is based on Red Hat OpenShift Local (`crc`), `oc`, Helm 3,
-`istioctl`, and `envsubst` (`gettext` package).
+and `envsubst` (`gettext` package). Istio is installed as part of the latest
+Red Hat OpenShift Service Mesh 3 (Sail operator, `stable` channel).
 
 The Bash script to run this demo is `crc.sh`.
 
@@ -36,12 +37,22 @@ needed.
 4. Builds `client-app`, `middle-app`, and `server-app` directly inside
    OpenShift using binary Docker builds (`oc new-build --binary --strategy=docker`
    + `oc start-build --from-dir=...`) into the internal registry.
-5. Grants `privileged` SCC to `istio-cni` in `kube-system` and installs Istio
-   using `profile: openshift` (`openshift-local/istio-operator.yaml`), which
-   configures Istio CNI for OpenShift's CNI paths.
-6. Labels the `istio-demo` project with `istio-injection=enabled` and applies
-   the Gateway, VirtualService, Telemetry, and EnvoyFilter resources along with
-   the application deployments and services.
+5. Installs the Red Hat OpenShift Service Mesh 3 operator by creating an OLM
+   `Subscription` for `servicemeshoperator3` on the `stable` channel with
+   automatic approval (`istio-subscription.yaml`) and waits until the
+   operator is ready.
+6. Creates the `istio-system`, `istio-cni`, and `istio-ingress` projects and
+   deploys the Istio control plane and the Istio CNI plugin through the `Istio`
+   and `IstioCNI` resources (`istio-control-plane.yaml`). The Istio version is
+   not pinned, so the operator installs the latest Istio release it supports.
+7. Labels the `istio-demo` project with `istio-injection=enabled`, installs the
+   ingress gateway in `istio-ingress` with gateway injection
+   (`istio-ingressgateway.yaml`), and applies the Gateway, VirtualService,
+   Telemetry, and EnvoyFilter resources along with the application deployments
+   and services.
+
+`./crc.sh --down` also removes the Service Mesh operator again, whereas
+`./crc.sh --demo-down` keeps it installed.
 
 ### Prerequisites
 
@@ -54,8 +65,6 @@ needed.
    ```
 2. **Helm 3**:
    Follow the [Helm 3 installation guide](https://helm.sh/docs/v3/intro/install).
-3. **Istio (`istioctl`)**:
-   Download and install `istioctl` as described in the root [README.md](../README.md).
-4. **Configuration (`.env`)**:
+3. **Configuration (`.env`)**:
    Create `.env` in the repository root from `.env.template` as described in
    the root [README.md](../README.md).
